@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "claude-code": {
+      "command": "python3",
+      "args": ["claude_code_mcp_server.py"],
+      "env": {
+        "ANTHROPIC_API_KEY": "${ANTHROPIC_API_KEY}"
+      },
+      "timeout": 300000
+    }
+  }
+}

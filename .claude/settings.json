@@ -1,0 +1,141 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run /home/bryan/mcp-servers/claude-cli-mcp/.claude/hooks/pre_tool_use_with_correlation.py | uv run /home/bryan/mcp-servers/claude-cli-mcp/.claude/hooks/send_event_async.py --source-app claude-cli-mcp --event-type PreToolUse --summarize"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run /home/bryan/mcp-servers/claude-cli-mcp/.claude/hooks/post_tool_use_with_correlation.py | uv run /home/bryan/mcp-servers/claude-cli-mcp/.claude/hooks/send_event_async.py --source-app claude-cli-mcp --event-type PostToolUse --summarize"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run /home/bryan/mcp-servers/claude-cli-mcp/.claude/hooks/send_event_async.py --source-app claude-cli-mcp --event-type Notification --summarize"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run /home/bryan/mcp-servers/claude-cli-mcp/.claude/hooks/stop.py --chat"
+          },
+          {
+            "type": "command",
+            "command": "uv run /home/bryan/mcp-servers/claude-cli-mcp/.claude/hooks/send_event_async.py --source-app claude-cli-mcp --event-type Stop --summarize"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run /home/bryan/mcp-servers/claude-cli-mcp/.claude/hooks/subagent_stop.py"
+          },
+          {
+            "type": "command",
+            "command": "uv run /home/bryan/mcp-servers/claude-cli-mcp/.claude/hooks/send_event_async.py --source-app claude-cli-mcp --event-type SubagentStop --summarize"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run /home/bryan/mcp-servers/claude-cli-mcp/.claude/hooks/pre_compact.py"
+          },
+          {
+            "type": "command",
+            "command": "uv run /home/bryan/mcp-servers/claude-cli-mcp/.claude/hooks/send_event_async.py --source-app claude-cli-mcp --event-type PreCompact --summarize"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run /home/bryan/mcp-servers/claude-cli-mcp/.claude/hooks/user_prompt_submit.py --log-only"
+          },
+          {
+            "type": "command",
+            "command": "uv run /home/bryan/mcp-servers/claude-cli-mcp/.claude/hooks/send_event_async.py --source-app claude-cli-mcp --event-type UserPromptSubmit --summarize"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --with redis /home/bryan/mcp-servers/claude-cli-mcp/.claude/hooks/session_context_loader.py"
+          },
+          {
+            "type": "command",
+            "command": "uv run --with openai,pyttsx3 /home/bryan/mcp-servers/claude-cli-mcp/.claude/hooks/session_startup_notifier.py"
+          },
+          {
+            "type": "command",
+            "command": "uv run /home/bryan/mcp-servers/claude-cli-mcp/.claude/hooks/session_event_tracker.py"
+          }
+        ]
+      },
+      {
+        "matcher": "resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --with redis /home/bryan/mcp-servers/claude-cli-mcp/.claude/hooks/session_context_loader.py"
+          },
+          {
+            "type": "command",
+            "command": "uv run --with openai,pyttsx3 /home/bryan/mcp-servers/claude-cli-mcp/.claude/hooks/session_resume_detector.py"
+          },
+          {
+            "type": "command",
+            "command": "uv run /home/bryan/mcp-servers/claude-cli-mcp/.claude/hooks/session_event_tracker.py"
+          }
+        ]
+      },
+      {
+        "matcher": "clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run /home/bryan/mcp-servers/claude-cli-mcp/.claude/hooks/session_event_tracker.py"
+          }
+        ]
+      }
+    ]
+  }
+}

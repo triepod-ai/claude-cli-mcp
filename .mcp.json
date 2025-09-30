@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "firecrawl": {
+      "command": "/home/bryan/run-firecrawl-mcp-server.sh",
+      "args": []
+    },
+    "qdrant": {
+      "command": "/home/bryan/run-qdrant-docker-mcp.sh",
+      "args": []
+    }
+  }
+}
